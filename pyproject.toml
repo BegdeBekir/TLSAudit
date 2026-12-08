@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tlsaudit"
+version = "1.0.0"
+description = "Audit every TLS service on the internal network — HTTPS, LDAPS, global catalog, IMAPS / POP3S / SMTPS, WinRM over HTTPS, management ports and STARTTLS upgrades — for old protocols, weak cipher suites, small Diffie-Hellman groups, compression, insecure renegotiation, missing downgrade protection and bad certificates, with hand-built hellos that do not depend on the local OpenSSL build."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "BegdeBekir"}]
+keywords = ["pentest", "security", "network", "tls", "ssl", "sslv3", "cipher-suites", "sweet32", "logjam", "certificate", "starttls"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/BegdeBekir/TLSAudit"
+Issues = "https://github.com/BegdeBekir/TLSAudit/issues"
+
+[project.scripts]
+tlsaudit = "tlsaudit.cli:main"
+
+[tool.setuptools]
+packages = ["tlsaudit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
