@@ -4,6 +4,10 @@
 
 **Audit every TLS service on the internal network — HTTPS, LDAPS, global catalog, IMAPS / POP3S / SMTPS, WinRM over HTTPS, management ports and STARTTLS upgrades — for old protocols, weak cipher suites, small Diffie-Hellman groups, compression, insecure renegotiation, missing downgrade protection and bad certificates, with hand-built hellos that do not depend on the local OpenSSL build.**
 
+![TLSAudit — a real run](docs/demo.svg)
+
+<sub>A real run, recorded for this README — where it ran is in the window title and under [Tested against](#tested-against).</sub>
+
 Modern OpenSSL builds can no longer *offer* SSLv3, RC4, export or single-DES suites, so tools that lean on the local
 library quietly miss exactly the configurations an internal pentest finds. TLSAudit writes its own ClientHello
 messages (SSLv2, SSLv3, TLS 1.0 - 1.3) with any cipher list and reads the server's first flight — ServerHello,
